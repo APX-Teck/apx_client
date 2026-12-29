@@ -19,7 +19,7 @@ const directors = [
     name: 'Praveen Kumar',
     designation: 'Director',
     email: 'praveenbaghelmaurya@gmail.com',
-    photoUrl: '/Praveen Kumar.png',
+    photoUrl: 'https://ik.imagekit.io/eaejiyr58/PRAVEEN%20KUMAR.png',
     quote: 'Empowering businesses with cutting-edge technology and strategic vision for sustainable growth.',
   },
 ];
