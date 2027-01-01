@@ -14,6 +14,8 @@ export const NAV_MODULE_MAP: Record<string, string> = {
   '/admin/payments/analytics': 'ORDER_PAYMENT_MANAGEMENT',
   // No module grants this; non-admins are always redirected
   '/admin/invoices': 'ADMIN_ONLY',
+  // Admins, or SUPER_ADMIN with QUOTATION_MANAGEMENT (enforced by the quotations layout gate)
+  '/admin/quotations': 'ADMIN_ONLY',
   '/admin/company-assets': 'EMPLOYEE_MANAGEMENT',
   '/admin/company-vault': 'EMPLOYEE_MANAGEMENT',
   '/admin/enquiries': 'LEADS_ACCESS_MANAGEMENT',

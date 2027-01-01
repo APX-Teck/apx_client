@@ -21,8 +21,10 @@ import {
   MessageSquare,
   Box,
   Archive,
+  FileSignature,
   FileSpreadsheet,
 } from 'lucide-react';
+import { hasQuotationAccess } from '@/lib/quotationAccess';
 
 export const NAV_GROUPS = [
   {
@@ -63,6 +65,12 @@ export const NAV_GROUPS = [
         href: '/admin/invoices',
         icon: FileSpreadsheet,
         module: 'ADMIN_ONLY',
+      },
+      {
+        name: 'Quotations',
+        href: '/admin/quotations',
+        icon: FileSignature,
+        module: 'QUOTATION_MANAGEMENT',
       },
       {
         name: 'Company Assets',
@@ -183,6 +191,8 @@ export const useSidebarLogic = () => {
     return NAV_GROUPS.map((group) => ({
       ...group,
       items: group.items.filter((item: any) => {
+        // Quotations: ADMIN, or SUPER_ADMIN with QUOTATION_MANAGEMENT. Checked first, before the SUPER_ADMIN shortcut.
+        if (item.module === 'QUOTATION_MANAGEMENT') return hasQuotationAccess(user, 'canRead');
         const isSuperAdminOrAdmin = user?.role === 'SUPER_ADMIN' || user?.role === 'ADMIN';
         if (item.module === 'EMPLOYEE_ONLY') return !isSuperAdminOrAdmin;
         if (item.module === 'ADMIN_ONLY') return isSuperAdminOrAdmin;
